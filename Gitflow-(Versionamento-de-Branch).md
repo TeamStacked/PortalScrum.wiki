@@ -1,4 +1,4 @@
-<img width="1356" height="720" alt="image" src="https://github.com/user-attachments/assets/d3087479-496c-4423-90a0-0ed2e605f0b4" /><br />
+<img width="1356" alt="image" src="https://github.com/user-attachments/assets/d3087479-496c-4423-90a0-0ed2e605f0b4" /><br />
 
 Ao invés de uma única ramificação `main`, esse fluxo de trabalho usa duas ramificações para registrar o histórico do projeto. A ramificação `main` armazena o histórico do lançamento oficial, e a ramificação `develop` serve como uma ramificação de integração para recursos.
 
