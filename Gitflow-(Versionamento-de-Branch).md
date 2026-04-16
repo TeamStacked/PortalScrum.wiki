@@ -22,6 +22,10 @@ As ramificações de manutenção ou de “`hotfix`” são usadas para corrigir
 
 As ramificações de recurso (`feature`) são em geral criadas a partir da ramificação de desenvolvimento (`develop`) mais recente.
 
+
+***
+
+
 # Biblioteca de Extensão `git-flow`
 
 Ao utilizar a biblioteca de extensão do git-flow, executar `git flow init` no repositório existente vai criar uma ramificação de `develop`:
