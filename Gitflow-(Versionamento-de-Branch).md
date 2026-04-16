@@ -83,7 +83,7 @@ git flow hotfix start hotfix_branch
 git flow hotfix finish hotfix_branch
 ```
 
-## Resumo
+# Resumo
 
 ### O Gitflow Workflow é:
 
