@@ -75,27 +75,8 @@ release/v1.4.0
 
 # Padrão de Commits
 
-## Estrutura
 
-```bash
-tipo(ID_ISSUE): descrição
-```
-
----
-
-# Tipos de Commit
-
-| Tipo       | Objetivo            |
-| ---------- | ------------------- |
-| `feat`     | Nova funcionalidade |
-| `fix`      | Correção de bug     |
-| `docs`     | Documentação        |
-| `style`    | Formatação          |
-| `refactor` | Refatoração         |
-| `test`     | Testes              |
-| `chore`    | Tarefas internas    |
-| `build`    | Build/dependências  |
-| `ci`       | Pipeline/CI/CD      |
+* 👉 Consulte: [**📝 Padrão de Commits e Branches**](https://github.com/TeamStacked/PortalScrum/wiki/%F0%9F%93%9D-Padr%C3%A3o-de-Commits-e-Branches)
 
 ---
 
@@ -393,22 +374,70 @@ git push origin --delete hotfix/789-corrige-timeout-api
 ## Exemplo completo do ciclo Gitflow
 
 ```text
-main
+main (Produção)
  │
- ├── develop
- │     │
- │     ├── feature/123-login-google
- │     │        └── feat(#123): adiciona login Google
- │     │
- │     ├── feature/124-dashboard-admin
- │     │        └── feat(#124): adiciona painel admin
- │     │
- │     └── release/v1.4.0
- │              └── chore(#200): ajustes finais
+ ├── develop (Homologação)
+ │    │
+ │    ├── feature/123-login-google
+ │    │    ├── feat(#123): configura credenciais do Google Console
+ │    │    ├── feat(#123): implementa botão de login no frontend
+ │    │    ├── feat(#123): cria endpoint de callback no backend
+ │    │    └── fix(#123): ajusta erro de redirecionamento em produção
+ │    │
+ │    │           [ ABRIR PULL REQUEST ]
+ │    │      (Review de código e CI no GitHub)
+ │    │                   │
+ │    ├── << MERGE PULL REQUEST #123 >>
+ │    │
+ │    └── release/v1.4.0
+ │         └── chore(#200): ajustes finais de versão
  │
  └── main
-        └── tag: v1.4.0
+      └── tag: v1.4.0
 ```
+
+---
+
+# Detalhamento da Etapa de Pull Request
+
+No Gitflow moderno, o merge de uma `feature` para a `develop` não deve ser feito localmente se você trabalha em equipe. O processo segue este padrão:
+
+### 1. Enviar para o GitHub
+
+Após realizar todos os commits na sua branch local:
+
+```bash
+git push origin feature/123-login-google
+
+```
+
+### 2. Abrir o Pull Request (PR)
+
+No GitHub, você verá um aviso para abrir um PR. As configurações devem ser:
+
+* **base:** `develop`
+* **compare:** `feature/123-login-google`
+
+> **Nota:** Durante o PR, o time revisa o código, os testes automatizados são executados e, se tudo estiver correto, o merge é aprovado.
+
+### 3. Finalizar e Limpar
+
+Após o botão **"Merge pull request"** ser clicado no GitHub, você limpa seu ambiente local:
+
+```bash
+git checkout develop
+git pull origin develop
+git branch -d feature/123-login-google
+
+```
+
+---
+
+## Dica de Boas Práticas para PRs
+
+* **Descrição clara:** Explique *o que* foi feito e *como* testar.
+* **Small PRs:** Se uma feature tiver commits demais (ex: 20+), considere quebrá-la em sub-tasks para facilitar a revisão.
+* **Sincronização:** Se a `develop` avançou enquanto você trabalhava, faça um `git merge develop` na sua branch de feature antes de finalizar o PR para resolver conflitos antecipadamente.
 
 ---
 
@@ -417,10 +446,13 @@ main
 ```text
 main
  │
- ├── tag: v1.4.0
+ ├── tag: v1.4.0 (Bug crítico detectado aqui!)
  │
  ├── hotfix/789-corrige-timeout-api
- │       └── fix(#789): corrige timeout
+ │    └── fix(#789): aumenta timeout do proxy reverso
+ │
+ ├── [ PULL REQUEST: hotfix -> main ]
+ ├── [ PULL REQUEST: hotfix -> develop ]
  │
  └── tag: v1.4.1
 ```
