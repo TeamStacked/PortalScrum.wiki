@@ -559,6 +559,6 @@ main
 
 # Referências
 
-* [[Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/)](https://www.conventionalcommits.org/pt-br/v1.0.0/)
-* [[Gitflow Workflow (Atlassian)](https://www.atlassian.com/br/git/tutorials/comparing-workflows/gitflow-workflow)](https://www.atlassian.com/br/git/tutorials/comparing-workflows/gitflow-workflow)
-* [[Gitflow Original](https://nvie.com/posts/a-successful-git-branching-model/)](https://nvie.com/posts/a-successful-git-branching-model/)
+* [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/)
+* [Gitflow Workflow (Atlassian)](https://www.atlassian.com/br/git/tutorials/comparing-workflows/gitflow-workflow)
+* [Gitflow Original](https://nvie.com/posts/a-successful-git-branching-model/)
