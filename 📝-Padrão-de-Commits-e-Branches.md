@@ -4,25 +4,28 @@ Para garantir a rastreabilidade com o **GitHub Projects** e as **Issues**, adota
 
 As mensagens devem referenciar o ID da Issue com `#`:
 
-`tipo (#id_issue): descrição clara`
-
-_Exemplo:_ `feat (#1): implementar hash de senha no cadastro`
+- `tipo (#id_issue): descrição clara`
+- _Exemplo:_ `feat (#1): implementar hash de senha no cadastro`
 
 ### Branches
 
 As branches devem ser criadas a partir de uma Issue:
 
-`tipo/id_issue-descrição-breve`
+- `tipo/id_issue-descrição-breve`
+- _Exemplo:_ `feat/1-hash-senha`
 
-_Exemplo:_ `feat/1-hash-senha`
+**Tipos permitidos:**
 
-**Tipos permitidos:** 
-* `feat`
-* `fix`
-* `docs`
-* `style`
-* `refactor`
-* `test`
-* `chore`
+| Tipo           | Descrição                                                              |
+| :------------- | :--------------------------------------------------------------------- |
+| **`feat`**     | Adição de um novo recurso ou funcionalidade.                           |
+| **`fix`**      | Correção de um erro ou bug.                                            |
+| **`docs`**     | Alterações apenas na documentação (ex: README).                        |
+| **`style`**    | Ajustes de formatação, lint, pontos e vírgulas, etc.                   |
+| **`refactor`** | Mudanças no código que não alteram a funcionalidade (ex: performance). |
+| **`test`**     | Criação, alteração ou exclusão de testes unitários.                    |
+| **`chore`**    | Mudanças em build, configurações, pacotes ou `.gitignore`.             |
+| **`cleanup`**  | Limpeza de código (remover comentários ou trechos inúteis).            |
+| **`remove`**   | Exclusão de arquivos, diretórios ou funções obsoletas.                 |
 
-Ou seja, ao criar a **branch** pela **Issue** no **GitHub**, editar o nome padrão da branch acrescentando o `tipo`.
+---
